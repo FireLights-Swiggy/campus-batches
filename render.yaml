@@ -1,0 +1,30 @@
+databases:
+  - name: swiggy-campus-batches-db
+    plan: free
+    databaseName: swiggy_campus_batches
+    user: swiggy_admin
+
+services:
+  - type: web
+    name: swiggy-campus-batches-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 2
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: swiggy-campus-batches-db
+          property: connectionString
+      - key: TOKEN_ENCRYPTION_KEY
+        generateValue: true
+      - key: ADMIN_RESET_KEY
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: SWIGGY_MCP_REDIRECT_URI
+        sync: false

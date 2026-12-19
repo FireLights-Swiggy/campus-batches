@@ -1,0 +1,37 @@
+# Environment files (keep .env.example templates)
+.env
+.env.*
+!.env.example
+
+# Secrets, keys, and OAuth sessions
+*.key
+*.pem
+*.enc
+.dev_key
+*secret*
+*token*.json
+
+# SQLite databases
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node & frontend build outputs
+node_modules/
+frontend/dist/
+dist/
+.vercel/
+*.tsbuildinfo
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
